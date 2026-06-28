@@ -1,0 +1,20 @@
+# Dockerfile untuk membangun image Jenkins kustom (Blue Ocean + Docker CLI).
+# Build:  docker build -t myjenkins-blueocean:2.x -f Dockerfile.jenkins .
+FROM jenkins/jenkins:lts-jdk17
+USER root
+
+RUN apt-get update && apt-get install -y lsb-release ca-certificates curl gnupg
+RUN install -m 0755 -d /etc/apt/keyrings
+RUN curl -fsSLo /etc/apt/keyrings/docker.asc \
+    https://download.docker.com/linux/debian/gpg
+RUN chmod a+r /etc/apt/keyrings/docker.asc
+RUN echo "deb [arch=$(dpkg --print-architecture) \
+    signed-by=/etc/apt/keyrings/docker.asc] \
+    https://download.docker.com/linux/debian \
+    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+    > /etc/apt/sources.list.d/docker.list
+RUN apt-get update && apt-get install -y docker-ce-cli
+
+USER jenkins
+# Plugin yang dibutuhkan: Blue Ocean, Docker Pipeline, dan JUnit (untuk laporan test).
+RUN jenkins-plugin-cli --plugins "blueocean docker-workflow junit"
