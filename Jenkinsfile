@@ -10,9 +10,14 @@
  */
 node {
 
+    stage('Checkout') {
+        // WAJIB di scripted pipeline: berbeda dengan declarative, scripted pipeline
+        // TIDAK melakukan checkout otomatis. Tanpa baris ini, workspace kosong
+        // sehingga folder sources/ tidak ditemukan saat Build.
+        checkout scm
+    }
+
     stage('Build') {
-        // 'Pipeline script from SCM' otomatis melakukan checkout repository,
-        // jadi tidak perlu memanggil git/checkout secara manual di sini.
         docker.image('python:3.12-alpine').inside {
             echo 'Meng-compile source Python untuk memastikan tidak ada syntax error...'
             sh 'python -m py_compile sources/add2vals.py sources/calc.py'
