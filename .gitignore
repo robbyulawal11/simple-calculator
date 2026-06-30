@@ -1,0 +1,30 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test & build artifacts (dihasilkan pipeline, bukan source)
+.pytest_cache/
+test-reports/
+.coverage
+htmlcov/
+
+# Artefak runtime stage Deploy (ditulis oleh scripts/deploy.sh)
+.pidfile
+
+# PyInstaller (bila stage Deliver opsional diaktifkan)
+build/
+dist/
+*.spec
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

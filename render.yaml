@@ -1,0 +1,14 @@
+# render.yaml — Blueprint deployment ke Render (Saran 3: deploy aplikasi ke cloud).
+# Render akan membaca berkas ini saat repo dihubungkan sebagai "Blueprint".
+#
+# Aplikasi dijalankan dengan gunicorn (WSGI server produksi). Render menyuntik
+# variabel PORT secara otomatis; gunicorn diikat ke port tersebut.
+services:
+  - type: web
+    name: kalkulator-cicd
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir sources --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    autoDeploy: true
